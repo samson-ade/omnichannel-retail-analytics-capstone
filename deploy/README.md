@@ -30,28 +30,3 @@ End-to-end Capstone Project repository publishing **two Render web services** fr
 | **Browser Simulator** | `https://capstone-campaign-response-api.onrender.com/interactive-tester` | Standalone HTML single-customer simulator |
 | **Health Check** | `https://capstone-campaign-response-api.onrender.com/health` | Service and model readiness probe |
 
-## Run Locally
-
-### 1. Streamlit Visual Dashboard
-```bash
-pip install -r requirements.txt
-streamlit run app.py
-```
-Open `http://localhost:8501`.
-
-### 2. FastAPI + Swagger UI Service
-```bash
-pip install -r fastapi_api/requirements.txt
-uvicorn main:app --app-dir fastapi_api --reload --port 8000
-```
-- Swagger UI: `http://127.0.0.1:8000/docs`
-- Browser Simulator: `http://127.0.0.1:8000/interactive-tester`
-
-## Deploy to Render (Blueprint)
-
-1. Push this repository to GitHub (`main` branch).
-2. Open https://dashboard.render.com/ and click **New +** -> **Blueprint**.
-3. Select this GitHub repository — Render will automatically detect `render.yaml` and provision both `capstone-retail-dashboard` and `capstone-campaign-response-api`.
-4. Click **Apply** and wait for both builds to finish.
-
-> **Note (Render Free Tier):** Free web services spin down after 15 minutes of inactivity and take ~30–60 seconds to wake on the first request. To stay comfortably within the 512 MB RAM ceiling, Phase 5 charts render from precomputed CSV artifacts while live DistilBERT transformer inference is intentionally disabled in cloud deployment.
