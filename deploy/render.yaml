@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: capstone-retail-dashboard
+    runtime: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+
+  - type: web
+    name: capstone-campaign-response-api
+    runtime: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r fastapi_api/requirements.txt
+    startCommand: uvicorn main:app --app-dir fastapi_api --host 0.0.0.0 --port $PORT
+    autoDeploy: true
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
